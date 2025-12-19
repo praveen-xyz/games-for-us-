@@ -3,225 +3,473 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Click Rush Game</title>
+  <title>Click Rush - Mobile Game</title>
 
   <style>
+    /* MOBILE-FIRST RESET */
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       -webkit-user-select: none;
       user-select: none;
+      touch-action: manipulation;
     }
 
+    /* MOBILE-OPTIMIZED BODY */
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
-      touch-action: manipulation;
+      padding: 15px;
+      color: white;
+      overflow-x: hidden;
     }
 
+    /* MAIN GAME CONTAINER */
     .game-container {
       width: 100%;
-      max-width: 400px;
+      max-width: 100%;
       margin: 0 auto;
+      padding: 10px;
     }
 
+    /* GAME BOX - MOBILE FRIENDLY */
     .game-box {
-      background: rgba(255, 255, 255, 0.95);
-      padding: 25px;
-      border-radius: 24px;
+      background: linear-gradient(145deg, #0f3460, #1a1a2e);
+      padding: 20px 15px;
+      border-radius: 20px;
       text-align: center;
       box-shadow: 
-        0 20px 40px rgba(0, 0, 0, 0.1),
-        0 0 0 1px rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      animation: fadeIn 0.8s ease;
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 215, 0, 0.2),
+        inset 0 0 15px rgba(255, 215, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(255, 215, 0, 0.15);
+    }
+
+    /* GAME HEADER - MOBILE OPTIMIZED */
+    .game-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .title-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .game-title {
+      flex: 1;
+      text-align: left;
     }
 
     h1 {
-      margin-bottom: 8px;
-      font-size: 32px;
-      background: linear-gradient(45deg, #667eea, #764ba2);
+      font-size: 28px;
+      background: linear-gradient(45deg, #FFD700, #FF8C00);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 5px rgba(255, 215, 0, 0.2);
+      line-height: 1.2;
     }
 
     .game-subtitle {
-      color: #666;
-      font-size: 14px;
-      margin-bottom: 25px;
+      color: #FFD700;
+      font-size: 13px;
+      margin-top: 2px;
       font-weight: 500;
+      opacity: 0.9;
     }
 
+    /* HIGH SCORE - BETTER MOBILE POSITION */
+    .high-score {
+      background: linear-gradient(45deg, #FFD700, #FFA500);
+      padding: 8px 12px;
+      border-radius: 15px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1a1a2e;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 3px 8px rgba(255, 215, 0, 0.3);
+      min-width: 110px;
+      text-align: center;
+    }
+
+    /* PAUSE BUTTON - LARGER TOUCH TARGET */
+    .pause-btn {
+      background: linear-gradient(45deg, #3498db, #2980b9);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      z-index: 10;
+    }
+
+    /* STATS - SINGLE COLUMN FOR MOBILE */
     .stats-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
       margin: 20px 0;
     }
 
     .stat-box {
-      background: #f8fafc;
-      padding: 15px;
-      border-radius: 16px;
-      border: 2px solid #e2e8f0;
+      background: rgba(255, 215, 0, 0.08);
+      padding: 18px;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 215, 0, 0.2);
+      backdrop-filter: blur(10px);
     }
 
     .stat-label {
       font-size: 12px;
-      color: #64748b;
-      font-weight: 600;
+      color: #FFD700;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .stat-value {
-      font-size: 28px;
-      font-weight: 700;
-      color: #1e293b;
+      font-size: 34px;
+      font-weight: 900;
+      color: white;
+      text-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
     }
 
     #time {
-      color: #ef4444;
+      color: #FF6B6B;
     }
 
+    /* CPS DISPLAY */
     .cps-display {
-      background: #f0f9ff;
-      padding: 10px;
-      border-radius: 12px;
+      background: rgba(52, 152, 219, 0.1);
+      padding: 14px;
+      border-radius: 15px;
       margin: 15px 0;
-      border: 2px solid #bae6fd;
+      border: 2px solid rgba(52, 152, 219, 0.3);
     }
 
     .cps-label {
       font-size: 12px;
-      color: #0369a1;
-      font-weight: 600;
+      color: #3498db;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .cps-value {
-      font-size: 18px;
-      color: #0369a1;
-      font-weight: 700;
+      font-size: 24px;
+      color: #3498db;
+      font-weight: 800;
+      text-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
     }
 
+    /* GAME MODE - MOBILE FRIENDLY */
+    .game-mode {
+      display: flex;
+      gap: 8px;
+      margin: 20px 0;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 14px 5px;
+      background: rgba(255, 215, 0, 0.1);
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 700;
+      color: #FFD700;
+      border: 2px solid rgba(255, 215, 0, 0.3);
+      transition: all 0.2s;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(45deg, #FFD700, #FFA500);
+      color: #1a1a2e;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+      transform: scale(1.05);
+    }
+
+    /* GAME BUTTONS - LARGE TOUCH TARGETS */
     .game-buttons {
       display: flex;
       flex-direction: column;
       gap: 15px;
-      margin-top: 25px;
+      margin: 25px 0 20px;
     }
 
     button {
-      padding: 18px;
-      font-size: 18px;
+      padding: 22px 20px;
+      font-size: 20px;
       border: none;
-      border-radius: 14px;
+      border-radius: 20px;
       cursor: pointer;
-      transition: all 0.2s ease;
-      font-weight: 600;
+      font-weight: 800;
       letter-spacing: 0.5px;
-      outline: none;
-    }
-
-    #startBtn {
-      background: linear-gradient(45deg, #10b981, #34d399);
-      color: white;
-      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
-    }
-
-    #clickBtn {
-      background: linear-gradient(45deg, #3b82f6, #6366f1);
-      color: white;
-      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
-      display: none;
-      height: 80px;
-      font-size: 22px;
       text-transform: uppercase;
-    }
-
-    #clickBtn.active {
-      animation: pulse 0.5s infinite;
+      transition: all 0.15s;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     button:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
-    #startBtn:active {
-      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    #startBtn {
+      background: linear-gradient(45deg, #27ae60, #2ecc71);
+      color: white;
+      box-shadow: 0 8px 20px rgba(39, 174, 96, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    #clickBtn {
+      background: linear-gradient(45deg, #e74c3c, #c0392b);
+      color: white;
+      box-shadow: 0 8px 25px rgba(231, 76, 60, 0.5);
+      display: none;
+      height: 80px;
+      font-size: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #clickBtn.active {
+      animation: pulse 0.8s infinite;
     }
 
     #clickBtn:active {
-      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4);
+      transform: scale(0.95);
+      box-shadow: 0 4px 15px rgba(231, 76, 60, 0.5);
     }
 
-    .game-mode {
-      margin: 15px 0;
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .mode-btn {
-      padding: 10px 20px;
-      background: #e2e8f0;
-      border-radius: 20px;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-weight: 600;
-    }
-
-    .mode-btn.active {
-      background: #3b82f6;
-      color: white;
-    }
-
+    /* LAST SCORE */
     .game-history {
       margin-top: 20px;
-      padding: 15px;
-      background: #f8fafc;
-      border-radius: 16px;
-      display: none;
+      padding: 16px;
+      background: rgba(155, 89, 182, 0.1);
+      border-radius: 18px;
+      border: 2px solid rgba(155, 89, 182, 0.3);
     }
 
     .history-title {
-      font-size: 14px;
-      color: #64748b;
-      margin-bottom: 10px;
-      font-weight: 600;
+      font-size: 12px;
+      color: #9b59b6;
+      margin-bottom: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .history-value {
+      font-size: 22px;
+      color: #9b59b6;
+      font-weight: 800;
+      text-shadow: 0 2px 8px rgba(155, 89, 182, 0.3);
+    }
+
+    /* PAUSE OVERLAY - MOBILE OPTIMIZED */
+    .pause-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      border-radius: 20px;
+    }
+
+    .pause-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .pause-overlay h2 {
+      font-size: 32px;
+      background: linear-gradient(45deg, #3498db, #2980b9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .pause-stats {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 18px;
+      margin: 20px 0;
+      width: 90%;
+      max-width: 280px;
+    }
+
+    .pause-stat {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
       font-size: 16px;
-      color: #1e293b;
+    }
+
+    .pause-stat:last-child {
+      margin-bottom: 0;
+    }
+
+    .pause-label {
+      color: #FFD700;
       font-weight: 600;
     }
 
-    /* Animations */
+    .pause-value {
+      color: white;
+      font-weight: 700;
+    }
+
+    .resume-btn {
+      background: linear-gradient(45deg, #2ecc71, #27ae60);
+      color: white;
+      padding: 18px 40px;
+      font-size: 18px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+      font-weight: 800;
+      width: 90%;
+      max-width: 280px;
+    }
+
+    /* GAME OVER - MOBILE OPTIMIZED */
+    .game-over {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.98);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 25px;
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+      border-radius: 20px;
+    }
+
+    .game-over.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .game-over h2 {
+      font-size: 36px;
+      background: linear-gradient(45deg, #FFD700, #FF8C00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 15px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .result-trophy {
+      font-size: 70px;
+      margin-bottom: 15px;
+      animation: bounce 2s infinite;
+    }
+
+    .result-score {
+      font-size: 42px;
+      color: white;
+      font-weight: 900;
+      margin: 10px 0;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    }
+
+    .result-cps {
+      font-size: 20px;
+      color: #3498db;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .result-message {
+      font-size: 16px;
+      color: #FFD700;
+      margin-bottom: 25px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.4;
+      padding: 0 15px;
+    }
+
+    .restart-btn {
+      background: linear-gradient(45deg, #3498db, #2980b9);
+      color: white;
+      padding: 18px 40px;
+      font-size: 18px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-weight: 800;
+      width: 90%;
+      max-width: 280px;
+    }
+
+    /* ANIMATIONS */
     @keyframes pulse {
-      0% {
-        transform: scale(1);
-        box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
-      }
-      50% {
-        transform: scale(1.02);
-        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
-      }
-      100% {
-        transform: scale(1);
-        box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
-      }
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
     }
 
     @keyframes fadeIn {
@@ -235,83 +483,119 @@
       }
     }
 
-    @keyframes scorePop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.3); }
-      100% { transform: scale(1); }
-    }
-
-    /* Mobile Optimizations */
-    @media (max-width: 480px) {
-      body {
+    /* LANDSCAPE MODE SUPPORT */
+    @media (orientation: landscape) and (max-height: 600px) {
+      .game-box {
         padding: 15px;
       }
       
-      .game-box {
-        padding: 20px;
-        border-radius: 20px;
+      .stats-container {
+        flex-direction: row;
+        gap: 10px;
       }
       
-      h1 {
-        font-size: 28px;
+      .stat-box {
+        padding: 12px;
       }
       
       .stat-value {
-        font-size: 24px;
-      }
-      
-      button {
-        padding: 16px;
-        font-size: 17px;
+        font-size: 28px;
       }
       
       #clickBtn {
         height: 70px;
-        font-size: 20px;
+        font-size: 22px;
       }
       
-      .game-mode {
-        flex-wrap: wrap;
+      .game-buttons {
+        margin: 15px 0;
       }
     }
 
-    @media (max-width: 350px) {
+    /* TABLET AND LARGER PHONES */
+    @media (min-width: 768px) {
+      .game-container {
+        max-width: 400px;
+      }
+      
       .game-box {
-        padding: 15px;
+        padding: 25px 20px;
+      }
+      
+      .stats-container {
+        flex-direction: row;
+      }
+      
+      .stat-box {
+        flex: 1;
+      }
+    }
+
+    /* VERY SMALL PHONES */
+    @media (max-width: 320px) {
+      .game-box {
+        padding: 15px 10px;
       }
       
       h1 {
         font-size: 24px;
       }
       
-      .stats-container {
-        grid-template-columns: 1fr;
-        gap: 10px;
+      .high-score {
+        font-size: 12px;
+        padding: 6px 10px;
+        min-width: 100px;
+      }
+      
+      .mode-btn {
+        min-width: 80px;
+        padding: 12px 5px;
+        font-size: 13px;
+      }
+      
+      button {
+        padding: 20px 15px;
+        font-size: 18px;
+      }
+      
+      #clickBtn {
+        height: 75px;
+        font-size: 22px;
       }
     }
 
-    /* Prevent text selection */
-    .no-select {
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      -khtml-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
+    /* PREVENT DOUBLE-TAP ZOOM */
+    * {
+      -ms-touch-action: manipulation;
+      touch-action: manipulation;
     }
 
-    /* High Score Badge */
-    .high-score {
+    /* HIDE SCROLLBAR */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* IMPROVE TOUCH FEEDBACK */
+    .mode-btn:active,
+    .resume-btn:active,
+    .restart-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* VISUAL FEEDBACK FOR TOUCH */
+    .touch-feedback {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: #fef3c7;
-      padding: 5px 15px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #92400e;
-      border: 2px solid #fbbf24;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: scale(0);
+      animation: touchRipple 0.5s ease-out;
+    }
+
+    @keyframes touchRipple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
     }
   </style>
 </head>
@@ -319,13 +603,23 @@
 <body>
   <div class="game-container">
     <div class="game-box">
-      <div class="high-score" id="highScoreDisplay">
-        High Score: 0
+      <!-- Pause Button -->
+      <button class="pause-btn" id="pauseBtn">⏸️</button>
+      
+      <!-- Game Header -->
+      <div class="game-header">
+        <div class="title-section">
+          <div class="game-title">
+            <h1>⚡ CLICK RUSH</h1>
+            <p class="game-subtitle">Tap as fast as you can!</p>
+          </div>
+          <div class="high-score" id="highScoreDisplay">
+            🏆 High: 0
+          </div>
+        </div>
       </div>
       
-      <h1>🚀 CLICK RUSH</h1>
-      <p class="game-subtitle">Tap as fast as you can!</p>
-      
+      <!-- Game Stats -->
       <div class="stats-container">
         <div class="stat-box">
           <div class="stat-label">SCORE</div>
@@ -337,70 +631,113 @@
         </div>
       </div>
       
+      <!-- CPS Display -->
       <div class="cps-display">
         <div class="cps-label">CLICKS PER SECOND</div>
         <div class="cps-value" id="cps">0.0</div>
       </div>
       
+      <!-- Game Mode Selection -->
       <div class="game-mode">
-        <div class="mode-btn active" data-time="10">10s</div>
-        <div class="mode-btn" data-time="20">20s</div>
-        <div class="mode-btn" data-time="30">30s</div>
+        <div class="mode-btn active" data-time="10">⚡ 10s</div>
+        <div class="mode-btn" data-time="20">🔥 20s</div>
+        <div class="mode-btn" data-time="30">💎 30s</div>
       </div>
       
+      <!-- Game Buttons -->
       <div class="game-buttons">
         <button id="startBtn">🎮 START GAME</button>
-        <button id="clickBtn">TAP NOW!</button>
+        <button id="clickBtn">🔥 TAP FAST!</button>
       </div>
       
-      <div class="game-history" id="gameHistory">
+      <!-- Last Score -->
+      <div class="game-history">
         <div class="history-title">LAST SCORE</div>
         <div class="history-value" id="lastScore">0</div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="pause-overlay" id="pauseOverlay">
+        <h2>⏸️ PAUSED</h2>
+        <div class="pause-stats">
+          <div class="pause-stat">
+            <span class="pause-label">Time Left:</span>
+            <span class="pause-value" id="pauseTime">10s</span>
+          </div>
+          <div class="pause-stat">
+            <span class="pause-label">Current Score:</span>
+            <span class="pause-value" id="pauseScore">0</span>
+          </div>
+          <div class="pause-stat">
+            <span class="pause-label">CPS:</span>
+            <span class="pause-value" id="pauseCPS">0.0</span>
+          </div>
+        </div>
+        <button class="resume-btn" id="resumeBtn">▶️ RESUME</button>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div class="game-over" id="gameOver">
+        <div class="result-trophy" id="trophyIcon">🏆</div>
+        <h2>GAME OVER!</h2>
+        <div class="result-score" id="finalScore">0</div>
+        <div class="result-cps" id="finalCPS">0.0 CPS</div>
+        <div class="result-message" id="resultMessage"></div>
+        <button class="restart-btn" id="restartBtn">🔄 PLAY AGAIN</button>
       </div>
     </div>
   </div>
 
   <script>
+    // Game State
     let score = 0;
     let timeLeft = 10;
-    let timer;
+    let timer = null;
     let gameActive = false;
+    let gamePaused = false;
     let clickCount = 0;
     let startTime = 0;
-    let highScore = localStorage.getItem('clickRushHighScore') || 0;
-    let lastScore = localStorage.getItem('clickRushLastScore') || 0;
+    let highScore = parseInt(localStorage.getItem('clickRushHighScore')) || 0;
+    let lastScore = parseInt(localStorage.getItem('clickRushLastScore')) || 0;
 
-    const scoreEl = document.getElementById("score");
-    const timeEl = document.getElementById("time");
-    const startBtn = document.getElementById("startBtn");
-    const clickBtn = document.getElementById("clickBtn");
-    const cpsEl = document.getElementById("cps");
-    const highScoreDisplay = document.getElementById("highScoreDisplay");
-    const gameHistory = document.getElementById("gameHistory");
-    const lastScoreEl = document.getElementById("lastScore");
+    // DOM Elements
+    const scoreEl = document.getElementById('score');
+    const timeEl = document.getElementById('time');
+    const startBtn = document.getElementById('startBtn');
+    const clickBtn = document.getElementById('clickBtn');
+    const cpsEl = document.getElementById('cps');
+    const highScoreEl = document.getElementById('highScoreDisplay');
+    const lastScoreEl = document.getElementById('lastScore');
     const modeButtons = document.querySelectorAll('.mode-btn');
-
-    // Initialize display
-    highScoreDisplay.textContent = `High Score: ${highScore}`;
-    lastScoreEl.textContent = lastScore;
-    gameHistory.style.display = 'block';
-
-    startBtn.addEventListener("click", startGame);
-    clickBtn.addEventListener("click", handleClick);
+    const gameOver = document.getElementById('gameOver');
+    const finalScore = document.getElementById('finalScore');
+    const finalCPS = document.getElementById('finalCPS');
+    const resultMessage = document.getElementById('resultMessage');
+    const restartBtn = document.getElementById('restartBtn');
+    const trophyIcon = document.getElementById('trophyIcon');
     
-    // Add touch event for better mobile response
-    clickBtn.addEventListener("touchstart", handleClick, { passive: true });
-    
-    
-    modeButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        modeButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        timeLeft = parseInt(btn.dataset.time);
-        timeEl.textContent = timeLeft;
-      });
-    });
+    // Pause Elements
+    const pauseBtn = document.getElementById('pauseBtn');
+    const pauseOverlay = document.getElementById('pauseOverlay');
+    const pauseTime = document.getElementById('pauseTime');
+    const pauseScore = document.getElementById('pauseScore');
+    const pauseCPS = document.getElementById('pauseCPS');
+    const resumeBtn = document.getElementById('resumeBtn');
 
+    // Initialize Game
+    function initGame() {
+      updateHighScoreDisplay();
+      lastScoreEl.textContent = lastScore;
+      pauseBtn.style.display = 'none';
+    }
+
+    // Update High Score Display
+    function updateHighScoreDisplay() {
+      highScore = parseInt(localStorage.getItem('clickRushHighScore')) || 0;
+      highScoreEl.textContent = `🏆 High: ${highScore}`;
+    }
+
+    // Start Game
     function startGame() {
       if (gameActive) return;
       
@@ -408,125 +745,223 @@
       clickCount = 0;
       scoreEl.textContent = score;
       timeEl.textContent = timeLeft;
+      timeEl.style.color = 'white';
       
-      startBtn.style.display = "none";
-      clickBtn.style.display = "block";
+      startBtn.style.display = 'none';
+      clickBtn.style.display = 'flex';
       clickBtn.classList.add('active');
+      pauseBtn.style.display = 'flex';
       
       gameActive = true;
+      gamePaused = false;
       startTime = Date.now();
       
-      timer = setInterval(() => {
-        timeLeft--;
-        timeEl.textContent = timeLeft;
-        
-        // Update CPS every second
-        if (clickCount > 0) {
-          const elapsedSeconds = (Date.now() - startTime) / 1000;
-          const cps = clickCount / elapsedSeconds;
-          cpsEl.textContent = cps.toFixed(1);
-        }
-        
-        // Color warning for low time
-        if (timeLeft <= 3) {
-          timeEl.style.color = '#ef4444';
-          timeEl.style.animation = 'scorePop 0.5s';
-          setTimeout(() => {
-            timeEl.style.animation = '';
-          }, 500);
-        }
-        
-        if (timeLeft === 0) {
-          endGame();
-        }
-      }, 1000);
+      timer = setInterval(updateGame, 1000);
     }
 
+    // Update Game
+    function updateGame() {
+      if (gamePaused) return;
+      
+      timeLeft--;
+      timeEl.textContent = timeLeft;
+      
+      // Update CPS
+      if (clickCount > 0) {
+        const elapsedSeconds = (Date.now() - startTime) / 1000;
+        const cps = clickCount / elapsedSeconds;
+        cpsEl.textContent = cps.toFixed(1);
+      }
+      
+      // Time Warning
+      if (timeLeft <= 3) {
+        timeEl.style.color = '#FF6B6B';
+        vibrate(50);
+      }
+      
+      // End Game
+      if (timeLeft <= 0) {
+        endGame();
+      }
+    }
+
+    // Handle Click
     function handleClick() {
-      if (!gameActive) return;
+      if (!gameActive || gamePaused) return;
       
       score++;
       clickCount++;
       scoreEl.textContent = score;
       
-      // Animate score increase
-      scoreEl.style.animation = 'scorePop 0.2s';
-      setTimeout(() => {
-        scoreEl.style.animation = '';
-      }, 200);
-      
       // Update CPS in real-time
       const elapsedSeconds = (Date.now() - startTime) / 1000;
       const cps = clickCount / elapsedSeconds;
       cpsEl.textContent = cps.toFixed(1);
+      
+      // Visual feedback
+      createTouchFeedback(event);
+      vibrate(10);
     }
 
+    // Toggle Pause
+    function togglePause() {
+      if (!gameActive || timeLeft <= 0) return;
+      
+      if (gamePaused) {
+        resumeGame();
+      } else {
+        pauseGame();
+      }
+    }
+
+    // Pause Game
+    function pauseGame() {
+      gamePaused = true;
+      pauseBtn.textContent = '▶️';
+      
+      // Update pause stats
+      const elapsedSeconds = (Date.now() - startTime) / 1000;
+      const cps = clickCount / elapsedSeconds;
+      
+      pauseTime.textContent = `${timeLeft}s`;
+      pauseScore.textContent = score;
+      pauseCPS.textContent = cps.toFixed(1);
+      
+      pauseOverlay.classList.add('active');
+    }
+
+    // Resume Game
+    function resumeGame() {
+      gamePaused = false;
+      pauseBtn.textContent = '⏸️';
+      pauseOverlay.classList.remove('active');
+    }
+
+    // End Game
     function endGame() {
       clearInterval(timer);
       gameActive = false;
-      clickBtn.style.display = "none";
-      clickBtn.classList.remove('active');
-      startBtn.style.display = "block";
+      gamePaused = false;
       
-      // Reset time color
-      timeEl.style.color = '#1e293b';
+      clickBtn.style.display = 'none';
+      clickBtn.classList.remove('active');
+      pauseBtn.style.display = 'none';
+      
+      // Calculate final stats
+      const elapsedSeconds = (Date.now() - startTime) / 1000;
+      const finalCpsValue = clickCount / elapsedSeconds;
+      
+      // Update game over screen
+      finalScore.textContent = score;
+      finalCPS.textContent = `${finalCpsValue.toFixed(1)} CPS`;
+      
+      // Determine performance message
+      let message = '';
+      let trophy = '🏆';
+      
+      if (finalCpsValue > 8) {
+        message = '🌟 LEGENDARY! You are a clicking machine!';
+        trophy = '👑';
+      } else if (finalCpsValue > 5) {
+        message = '🔥 AMAZING! Lightning fast fingers!';
+        trophy = '⚡';
+      } else if (finalCpsValue > 3) {
+        message = '✨ GREAT JOB! Keep practicing!';
+        trophy = '⭐';
+      } else {
+        message = '💪 GOOD START! Try to beat your record!';
+        trophy = '🎯';
+      }
+      
+      trophyIcon.textContent = trophy;
+      resultMessage.textContent = message;
       
       // Save scores
-      localStorage.setItem('clickRushLastScore', score);
+      localStorage.setItem('clickRushLastScore', score.toString());
       lastScoreEl.textContent = score;
       
-      if (score > highScore) {
-        highScore = score;
-        localStorage.setItem('clickRushHighScore', highScore);
-        highScoreDisplay.textContent = `High Score: ${highScore}`;
-        highScoreDisplay.style.animation = 'scorePop 0.5s';
-        setTimeout(() => {
-          highScoreDisplay.style.animation = '';
-        }, 500);
+      // Update high score
+      const currentHighScore = parseInt(localStorage.getItem('clickRushHighScore')) || 0;
+      if (score > currentHighScore) {
+        localStorage.setItem('clickRushHighScore', score.toString());
+        updateHighScoreDisplay();
+        vibrate([100, 50, 100, 50, 100]);
       }
       
-      // Show result with emojis based on performance
-      let message = '';
-      let emoji = '';
-      const cps = clickCount / 10;
-      
-      if (cps > 8) {
-        message = '🔥 INSANE SPEED! ';
-        emoji = '🚀';
-      } else if (cps > 5) {
-        message = '👍 GREAT JOB! ';
-        emoji = '⭐';
-      } else if (cps > 3) {
-        message = '😊 GOOD EFFORT! ';
-        emoji = '✨';
-      } else {
-        message = '💪 KEEP PRACTICING! ';
-        emoji = '🎯';
-      }
-      
+      // Show game over screen
       setTimeout(() => {
-        alert(`${message}Your Score: ${score} ${emoji}\nCPS: ${cps.toFixed(1)}`);
-      }, 300);
+        gameOver.classList.add('active');
+      }, 500);
     }
 
-    // Prevent accidental refresh during game
+    // Restart Game
+    function restartGame() {
+      gameOver.classList.remove('active');
+      pauseOverlay.classList.remove('active');
+      
+      startBtn.style.display = 'flex';
+      pauseBtn.style.display = 'none';
+      pauseBtn.textContent = '⏸️';
+      
+      timeLeft = parseInt(document.querySelector('.mode-btn.active').dataset.time);
+      timeEl.textContent = timeLeft;
+      scoreEl.textContent = '0';
+      cpsEl.textContent = '0.0';
+    }
+
+    // Create Touch Feedback
+    function createTouchFeedback(event) {
+      const x = event.type.includes('touch') ? event.touches[0].clientX : event.clientX;
+      const y = event.type.includes('touch') ? event.touches[0].clientY : event.clientY;
+      
+      const feedback = document.createElement('div');
+      feedback.className = 'touch-feedback';
+      feedback.style.left = (x - 25) + 'px';
+      feedback.style.top = (y - 25) + 'px';
+      
+      document.body.appendChild(feedback);
+      
+      setTimeout(() => {
+        feedback.remove();
+      }, 500);
+    }
+
+    // Vibrate
+    function vibrate(duration) {
+      if (navigator.vibrate) {
+        navigator.vibrate(duration);
+      }
+    }
+
+    // Event Listeners
+    startBtn.addEventListener('click', startGame);
+    clickBtn.addEventListener('click', handleClick);
+    clickBtn.addEventListener('touchstart', handleClick, { passive: true });
+    restartBtn.addEventListener('click', restartGame);
+    pauseBtn.addEventListener('click', togglePause);
+    resumeBtn.addEventListener('click', resumeGame);
+
+    // Mode Selection
+    modeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (gameActive && !gamePaused) return;
+        modeButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        timeLeft = parseInt(btn.dataset.time);
+        timeEl.textContent = timeLeft;
+      });
+    });
+
+    // Prevent accidental refresh
     window.addEventListener('beforeunload', (e) => {
-      if (gameActive) {
+      if (gameActive && !gamePaused) {
         e.preventDefault();
         e.returnValue = '';
       }
     });
 
-    // Vibrate on click for mobile (if supported)
-    function vibrate() {
-      if (navigator.vibrate) {
-        navigator.vibrate(10);
-      }
-    }
-
-    // Add vibration to click handler
-    clickBtn.addEventListener('click', vibrate);
-    clickBtn.addEventListener('touchstart', vibrate, { passive: true });
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', initGame);
   </script>
 </body>
 </html>
